@@ -1,0 +1,17 @@
+# Compiled binaries & build artifacts
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.dSYM/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets / local env
+.env
+.env.*
