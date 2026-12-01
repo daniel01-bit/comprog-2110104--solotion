@@ -2,9 +2,9 @@
 using namespace std;
 
 
-void solve(int k,tuple<int,string,string>&v, vector<pair<string,int>> p,  vector<int> l ){
+void solve(int k, tuple<int,string,string>& v, const vector<pair<string,int>>& p, const vector<int>& l){
     int n = k;
-    for(auto x : l){
+    for(int x : l){
        if (n == x) {
              n = x + 1;
         } else if (n == x + 1) {
@@ -57,7 +57,7 @@ int main() {
         }
         else if(s=="name"){
             cin>>name;
-            for(auto [x,y,z] : ans){
+            for(const auto& [x,y,z] : ans){
                 if(name == y){
                    a.push_back({z,to_string(-x)});
                 }
@@ -65,9 +65,9 @@ int main() {
            
         }
     }
-    for(auto [x,y] : a){
+    for(const auto& [x,y] : a){
         cout<<x<<" "<<y<<"\n";
     }
 
    
-} 
+} 
