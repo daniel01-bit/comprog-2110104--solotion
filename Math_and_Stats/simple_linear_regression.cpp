@@ -1,40 +1,28 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-float m =0;
-
-float findm(vector<pair<float,float>> v ){
-    float upr =0,upl1=0,upl2=0,dr=0;
+// เดิมใช้ float และเก็บ m ไว้ในตัวแปร global แล้วให้ findb อ่านต่อ
+// ตอนนี้ใช้ double (แม่นยำกว่า) และส่ง m เข้า findb ตรง ๆ ไม่ต้องพึ่ง global
+double findm(const vector<pair<double,double>>& v){
+    double sumxy = 0, sumx = 0, sumy = 0, sumxx = 0;
     int n = v.size();
-    for(int i=0;i<n;++i){
-        upr += v[i].first*v[i].second ;
+    for(const auto& [x, y] : v){
+        sumxy += x * y;
+        sumx  += x;
+        sumy  += y;
+        sumxx += x * x;
     }
-    for(int i=0;i<n;++i){
-        upl1 += v[i].first ;
-    }
-     for(int i=0;i<n;++i){
-        upl2 += v[i].second ;
-    }
-    for(int i=0;i<n;++i){
-        dr += (v[i].first)*(v[i].first) ;
-    }
-    m = (n*upr - upl1*upl2)/(n*dr-(upl1*upl1));
-    return m ;
+    return (n*sumxy - sumx*sumy) / (n*sumxx - sumx*sumx);
 }
-float findb(vector<pair<float,float>> v ){
-    float b ;
+
+double findb(const vector<pair<double,double>>& v, double m){
+    double sumx = 0, sumy = 0;
     int n = v.size();
-     float upl1=0,upl2=0;
-    for(int i=0;i<n;++i){
-        upl2 += v[i].second ;
+    for(const auto& [x, y] : v){
+        sumx += x;
+        sumy += y;
     }
-    for(int i=0;i<n;++i){
-        upl1 += v[i].first ;
-    }
-    b = (upl2-(m*upl1))/n;
-    return b ;
-
-
+    return (sumy - m*sumx) / n;
 }
 
 int main() {
@@ -45,13 +33,13 @@ int main() {
     cin>>n;
     string s;
     cin>>s;
-    vector<pair<float,float>> v(n);
+    vector<pair<double,double>> v(n);
 
     for(int i=0;i<n;i++){
         cin>>v[i].first>>v[i].second;
     }
-    float m = findm(v);
-    float b = findb(v);
+    double m = findm(v);
+    double b = findb(v, m);
     m = round(m*1e3)/1e3;
     b = round(b*1e3)/1e3;
     if (m == 0) m = 0;

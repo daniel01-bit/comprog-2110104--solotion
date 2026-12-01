@@ -2,19 +2,30 @@
 
 using namespace std;
 
+// เดิมใช้ DFS แบบ recursion ถ้า grid ใหญ่ (เช่น 1000x1000 ที่เป็น '1' ทั้งหมด)
+// ความลึกของ recursion อาจถึง N*M ชั้นและทำให้ stack overflow
+// ตอนนี้ใช้ stack ของ STL เอง (iterative DFS) ผลลัพธ์เหมือนเดิม
+int dfs(vector<string>& v,int sr,int sc,int n,int m){
+     const int dr[4] = {-1, 1, 0, 0};
+     const int dc[4] = {0, 0, -1, 1};
 
-int dfs(vector<string>& v,int r,int c,int n,int m){
-     if (r < 0 || r >= n || c < 0 || c >= m || v[r][c] == '0') { 
-          return 0; 
+     stack<pair<int,int>> st;
+     st.push({sr, sc});
+     v[sr][sc] = '0';
+     int size = 0;
+
+     while(!st.empty()){
+          auto [r, c] = st.top();
+          st.pop();
+          size++;
+          for(int d = 0; d < 4; ++d){
+               int nr = r + dr[d];
+               int nc = c + dc[d];
+               if(nr < 0 || nr >= n || nc < 0 || nc >= m || v[nr][nc] == '0') continue;
+               v[nr][nc] = '0';
+               st.push({nr, nc});
+          }
      }
-     v[r][c] ='0';
-     int size =1;
-
-     size+= dfs(v,r-1,c,n,m);
-     size+= dfs(v,r+1,c,n,m);
-     size+= dfs(v,r,c-1,n,m);
-     size+= dfs(v,r,c+1,n,m);
-
      return size;
 }
 
